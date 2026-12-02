@@ -14,6 +14,8 @@ ENV KC_HEALTH_ENABLED=true \
 COPY --chown=keycloak:keycloak banco-realm.json /opt/keycloak/data/import/banco-realm.json
 COPY --chown=keycloak:keycloak start-render.sh /opt/keycloak/bin/start-render.sh
 
+RUN /opt/keycloak/bin/kc.sh build --db=mysql --health-enabled=true
+
 EXPOSE 8080 10000
 
 # Compatible con Render ($PORT dinámico) y Docker Compose ($PORT omitido -> 8080)
