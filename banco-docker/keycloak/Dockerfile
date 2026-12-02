@@ -1,4 +1,4 @@
-FROM quay.io/keycloak/keycloak:26.7.4
+FROM quay.io/keycloak/keycloak:26.8.2
 
 # Variables de entorno optimizadas para Render (Free Tier 512MB RAM) y Docker Compose
 ENV KC_HEALTH_ENABLED=true \
