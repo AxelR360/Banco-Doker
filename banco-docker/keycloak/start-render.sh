@@ -12,5 +12,10 @@ if [ "${KC_RECOVERY_MODE:-false}" = "true" ]; then
         --no-prompt
 fi
 
-exec /opt/keycloak/bin/kc.sh start-dev --import-realm \
+if [ "${KC_DB:-}" = "mysql" ]; then
+    exec /opt/keycloak/bin/kc.sh start --optimized --import-realm \
+        --http-host=0.0.0.0 --http-port="${PORT:-8080}" "$@"
+fi
+
+exec /opt/keycloak/bin/kc.sh start-dev --db="${KC_DB:-dev-file}" --import-realm \
     --http-host=0.0.0.0 --http-port="${PORT:-8080}" "$@"
